@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>303234Cjq · 实验报告与工具</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#182437;font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:980px;margin:auto;padding:48px 22px 64px}
+header h1{font-size:32px;margin:0 0 8px;letter-spacing:.5px}
+header p{margin:0;color:#5b6776}
+.meta{margin-top:14px;font-size:14px;color:#6b7683}
+h2{font-size:15px;letter-spacing:.16em;color:#5b6776;text-transform:uppercase;margin:38px 0 14px;font-weight:600}
+.grid{display:grid;gap:16px}
+a.card{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px 22px;
+  text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(24,36,55,.08);border-color:#c7d5e5}
+.card .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .title{font-size:20px;font-weight:700;color:#12324f}
+.card .date{margin-left:auto;font-size:13px;color:#8a95a3;white-space:nowrap}
+.card .sub{color:#1f4e79;font-size:14px;margin:4px 0 8px}
+.card .desc{color:#46536a;font-size:14.5px;margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#eef4fa;color:#1f4e79;border:1px solid #dbe6f2;border-radius:999px;padding:2px 10px;font-size:12.5px}
+footer{margin-top:44px;color:#8a95a3;font-size:13px;border-top:1px solid #e2e8f0;padding-top:18px}
+footer a{color:#1d4ed8}
+@media(max-width:560px){
+  main{padding:32px 16px 48px}
+  header h1{font-size:25px}
+  .card .title{font-size:18px}
+  .card .date{margin-left:0;width:100%}
+}
+</style></head>
+<body><main>
+<header>
+  <h1>实验报告与工具</h1>
+  <p>有线输入身份与报告机会方向的实测记录，另附一个备考刷题站。</p>
+  <div class="meta">5 个站点 · 全部为静态页面 · GitHub Pages 托管</div>
+</header>
+  <h2>实验报告</h2>
+  <div class="grid">
+    <a class="card" href="https://303234cjq.github.io/polling-phase-20261023/">
+      <div class="top"><span class="title">报告机会怎样影响输入时延</span><span class="date">2026-10-23</span></div>
+      <div class="sub">报告机会与测量完整性 · 方向五</div>
+      <p class="desc">四种报告机会网格（1k/2k/4k/8k）× 0/50 μs 中断屏蔽，80 批 1920 个事件全部通过预定判据；记录缺失后如何保留可信数据。</p>
+      <div class="chips"><span class="chip">有线受控</span><span class="chip">80 批</span><span class="chip">1920 事件</span></div>
+    </a>
+    <a class="card" href="https://303234cjq.github.io/async-continuous-20261023/">
+      <div class="top"><span class="title">从有限窗口到独立时钟连续采集</span><span class="date">2026-10-23</span></div>
+      <div class="sub">独立时钟与连续采集实测</div>
+      <p class="desc">DK 用自己的硬件时钟输出边沿列、Pico 连续记录：21 次完整采集达成，3 次缓冲耗尽被严格拒收；1,533,000 个物理 B 边沿。</p>
+      <div class="chips"><span class="chip">60 s 长批</span><span class="chip">1.53 M 边沿</span><span class="chip">拒绝计入失败</span></div>
+    </a>
+    <a class="card" href="https://303234cjq.github.io/provenance-minute-20261027/">
+      <div class="top"><span class="title">8k 长窗：有界证据与逐级实测</span><span class="date">2026-10-27</span></div>
+      <div class="sub">8k长窗证据与有限测试 · 含 4 份关联报告</div>
+      <p class="desc">5/10/30 s 两列有限输入逐级通过，60 s 触及失败边界并保留失败；配套实际 8k 五秒、输入压缩方法、输入分集等 4 份关联报告。</p>
+      <div class="chips"><span class="chip">1.68 M 行数据</span><span class="chip">4 份关联报告</span><span class="chip">失败保留</span></div>
+    </a>
+    <a class="card" href="https://303234cjq.github.io/adaptive-identity-20261024/">
+      <div class="top"><span class="title">可变输入与响应：完整保留身份</span><span class="date">2026-10-24</span></div>
+      <div class="sub">可变时差的完整有线身份记录</div>
+      <p class="desc">平均 8k 输入下 4,896,000 次实际输入、4,824,000 个事件完整身份放行；窄码与自适应码在同一物理负载下对照。</p>
+      <div class="chips"><span class="chip">51 批</span><span class="chip">4.9 M 输入</span><span class="chip">编码对照</span></div>
+    </a>
+  </div>
+<h2>工具</h2>
+  <div class="grid">
+    <a class="card" href="https://303234cjq.github.io/beikao-shuati/">
+      <div class="top"><span class="title">备考刷题站</span><span class="date">2026-10-25 更新</span></div>
+      <div class="sub">数学二 / 811 电路 / 时政</div>
+      <p class="desc">1000 道练习 + 456 道历年真题 + 88 道生成练习，错题本、笔记、统计与预测；支持题库在线更新与学习记录跨设备同步。</p>
+      <div class="chips"><span class="chip">1000 题</span><span class="chip">在线更题库</span><span class="chip">跨设备同步</span></div>
+    </a>
+  </div>
+<footer>
+  页面均为预渲染静态文件，无需登录即可打开。每个站点对应一个仓库，源码与原始数据同仓。
+  · <a href="https://github.com/303234Cjq">github.com/303234Cjq</a>
+</footer>
+</main></body></html>
